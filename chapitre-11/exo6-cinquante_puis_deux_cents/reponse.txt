@@ -1,0 +1,10 @@
+Le protocole :
+Compilation en configuration debug sur windows, puis exécution répétée trois fois avec 50 images puis trois fois avec 200 images (z0 ittérations chronométrées par exécution pour la moyenne d'écriture et d'écriture)
+L'écart entre mes trois  mesures:
+les écarts entre les trois mesures restent très faibles (autour de 0.004 ms à 0.006 ms pour 50 images et 0.000ms affiché en electure), avec une taille constante de 32 octets 
+
+Ce que coutent quatre fois :
+En passant de 50 à 200 images, le temps moyen d 'écriture et de relecture reste très faible en mode debug sur ces mesures, dans une sérialisation complète incluant les données d'images, le volume d'octets et le cout de traitement augmenterait avec le nombres d'images
+
+Ce qui deviendrait limitant en premier :
+la mémoire utilisée pour stocker la planche et le tampon sérialisé lorsque le nombre d'iamges grandit, ainsi que le temps d'écriture et de relecture 
