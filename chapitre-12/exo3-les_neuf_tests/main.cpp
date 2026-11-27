@@ -208,7 +208,7 @@ int main() {
         const std ::vector<int> failed = run_nine_tests(faults) ;
 
         if (failed.empty()) {
-            std ::cout << name << " PASSE\n " ;
+            std ::cout << name << " PASSE\n" ;
         } else {
             std ::cout << name << " ECHOUE" ;
             for (int test_num : failed) {
