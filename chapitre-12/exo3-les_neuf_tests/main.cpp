@@ -228,7 +228,7 @@ int main() {
     }
 
     std ::cout << "DETECTES " << detected << "\n" ;
-    std ::cout << "NON_DETECTTES "  << undetected << " \n" ;
+    std ::cout << "NON_DETECTES "  << undetected << " \n" ;
     std ::cout << "ANGLE_MORT" ;
     if (blind_spots.empty()) {
         std ::cout << " AUCUN\n " ;
