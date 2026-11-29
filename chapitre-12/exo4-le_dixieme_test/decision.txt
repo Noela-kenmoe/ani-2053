@@ -1,0 +1,9 @@
+Le dixième test :
+il consiste a vérifié qu'un appel à Tick avec un dt négatif (par exemple dt = -20.0f après 50.0f d'attente et un Touch()) ne fait pas reculer le temps écoulé en dessous de 50.0f et ne déclenche pas une sauvegarde à tort, tout en permettant le déclenchement dès que le temps écoulé atteint effectivement l'intervalle
+(ici +10.0f pour arriver à 60.0f).
+
+Il passait du premier coup :
+oui
+
+La décision :
+c'est le composant qui a raison d'ignorer un dt négatif plutot que le test qui exigerait un recul du xompteur : un intervalle de temps écoulé ne doit pas diminuer quand une mesure de deltat-temps est négative, sinon un dt négatif ferait perdre du temps déja accumulé ou fausserait l'attente avant la sauvegarde suivante.
