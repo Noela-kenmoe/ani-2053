@@ -1,0 +1,3 @@
+distingue : sauvegarde ECHEC, modification ECHEC
+depuis la sauvegarde : touche 150, secours 180, fenetre 30, avant le depart : non
+depuis la modification : touche 150, secours 209, fenetre 59, avant le depart : non

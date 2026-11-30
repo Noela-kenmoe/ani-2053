@@ -1,0 +1,10 @@
+La fenetre de chacune :
+Avec l'intervalelle fixé à 60 sauvegardes et un appel Tick(1.0f) par itération, le compteur vaut 29 secondes après l'appel 149(la dernière sauvegarde ayant eu lieu a l'appel 120). Pour la sémantique depuis la sauvegarde, Touch() avant l'appel 150 ne modifie pas ce compteur : il faut 30
+appel supplémentaire (151 à 180) pour atteindre 60, soit un secours à l'appel 180 et une fenetre de 30. Pour la semantique depuis la modification, Touch() remet le compteur à zéro avant l'appel 150 : il faut 60 appels( 150 à 209) pour atteindre 60, soit un secours à l'appels 209 et une fenetre de 59.
+
+Ce que perd l'artiste qui part déjeuner :
+L'artiste touche la planche juste avant l'appel 150 puis quite son poste après l'appel 170 sans plus modifier la planche.  Dans les deux cas, la sauvegarde  de secours n'intervient qu'après son départ (180), mas la fenetred'exposition est plus large avec la sémantique depuis la modification (59 appels contre 30 appels), et si l'artiste avait continué à toucher la planche jusqu'a l'appel 170,
+le décelenchement aurait été encore repoussé.
+
+La sémantique que je garde :
+Je garde la sémzntique depuis la dernière sauvegarde (NkRefAutosave), car elle garantit un plafond borné entre deux sauvegardes effectives meme lorsque l'utilisateur modifie la planche en continu, et évite d'allonger inutillement la fenetre de perte quand l'activité s'arrete.
