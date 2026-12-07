@@ -1,0 +1,10 @@
+Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h :674 CountingSink ::Flush JUSTIFIEE MUETTE
+Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h :675 CountingSink ::SetFormatter JUSTIFIEE MUETTE
+Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h :676 CountingSink ::SetPattern JUSTIFIEE MUETTE
+Applications/NK3DModeler/src/NK3DModeler/Shell/NkModelerJournal.h :139 nkentseu ::nk3d ::NkJournalSink ::Flush JUSTIFIEE MUETTE
+Applications/ConquerorLab/include/Conqueror/ConquerorLog.h :163 ConquerorLogSink ::Flush SUSPECTE MUETTE
+
+La plus suspecte : ConquerorLogSink ::Flush 
+— l’interface NkISink promet l’opération Flush (vider/forcer l’écriture des messages en attente), or cette redéfinition vide ne laisse aucun commentaire expliquant l’absence d’effet dans ce sink d’application.
+
+Ce que j’ai lu pour trancher : j’ai ouvert Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h (classe CountingSink héritant de nkentseu ::NkISink et les méthodes Log, Flush, SetFormatter, SetPattern), Applications/NK3DModeler/src/NK3DModeler/Shell/NkModelerJournal.h (classe nkentseu ::nk3d ::NkJournalSink héritant de NkISink ainsi que les commentaires autour de Flush, SetFormatter et SetPattern) et Applications/ConquerorLab/include/Conqueror/ConquerorLog.h (autour de la ligne 163 et de NkLogWrite).

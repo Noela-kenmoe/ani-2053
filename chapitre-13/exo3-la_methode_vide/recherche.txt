@@ -1,0 +1,15 @@
+commit : 6fb634fc
+
+La commande : git grep -n -E "override[ \t]*\{[ \t]*\}"
+
+Le nombre trouvé :
+Applications/ConquerorLab/include/Conqueror/ConquerorLog.h:163:                         void Flush() override {}
+Applications/NK3DModeler/src/NK3DModeler/Shell/NkModelerJournal.h:139:                          void Flush() override {}
+Externals/Libs/pybind11/tests/test_class.cpp:406:        ~PublicistB() override {}; // NOLINT(modernize-use-equals-default)
+Kernel/Runtime/NKECS/src/NKECS/readme.md:184:void OnStart(NkWorld&, NkEntityId) noexcept override {}
+Kernel/Runtime/NKECS/src/NKECS/readme.md:185:void OnUpdate(NkWorld&, NkEntityId, float32 dt) noexcept override {}
+Kernel/Runtime/NKECS/src/NKECS/readme.md:186:void OnLateUpdate(NkWorld&, NkEntityId, float32 dt) noexcept override {}
+Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h:674:             void Flush() override {}
+Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h:675:             void SetFormatter(nkentseu::memory::NkUniquePtr<nkentseu::NkLoggerFormatter>) override {}
+Kernel/System/NKLogger/src/NKLogger/Sinks/NkDistributingSink.h:676:             void SetPattern(const nkentseu::NkString&) override {}
+(END)
