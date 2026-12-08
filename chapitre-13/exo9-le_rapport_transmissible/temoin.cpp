@@ -5,7 +5,7 @@
 
 using namespace nkentseu;
 static NkString RunOrder(bool high_first) {
-    nkentseu::threading::NkThreadPool pool(1) ; // un seul ouvrier
+    nkentseu::threading::NkThreadPool pool(1) ;
     nkentseu::threading::NkSemaphore gate(0) ;
     NkString order ;
 
