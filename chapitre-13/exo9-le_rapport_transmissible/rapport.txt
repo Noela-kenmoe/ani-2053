@@ -1,0 +1,16 @@
+commit : 6fb634fc
+
+Le symptôme :
+L'en-tête de NkThreadPool::EnqueuePriority indique que les tâches de plus haute priorité passent avant celles de priorité plus basse. Avec un pool à un seul ouvrier et deux tâches soumises après déblocage d'un sémaphore, l'exécution suit l'ordre de soumission : "basse soumise en premier" produit "basse puis haute" (ECHEC), tandis que "haute soumise en premier" produit "haute puis basse" (OK).
+
+Le témoin :
+Programme temoin.cpp (moins de 50 lignes, utilisant NkThreadPool, NkSemaphore et NkString) créant un pool d'un seul ouvrier, bloquant ce dernier avec un NkSemaphore initialisé à 0 via une première tâche, soumettant une tâche de priorité -2 puis +2 (puis l'inverse dans un second essai), libérant le sémaphore, puis attendant avec Join. La sortie observée figure dans resultats.txt.
+
+Ce que j'ai éliminé :
+La concurrence entre plusieurs ouvriers (le pool n'a qu'un seul thread ouvrier) et l'exécution immédiate des tâches avant qu'elles soient toutes soumises (bloquées tant que le sémaphore vaut 0).
+
+Ce que je soupçonne :
+Après lecture du corps de EnqueuePriority et de la structure de file du pool, le paramètre de priorité ne réordonne pas l'extraction des tâches (ou la file traite les éléments en FIFO sans tri/files par priorité effectif).
+
+Ce que je n'ai pas vérifié :
+Le comportement avec plusieurs ouvriers, d'autres niveaux de priorité intermédiaires (-1, 0, +1), l'effet sous forte charge ou contention multi-threads, d'autres plateformes/compilateurs, ou l'impact d'une éventuelle modification sur les appelants existants.
