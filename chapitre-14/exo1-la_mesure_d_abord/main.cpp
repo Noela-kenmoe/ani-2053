@@ -85,12 +85,12 @@ int main() {
     const std ::size_t nb_dossiers = dossiers_vus.size() ;
     const std ::string lecture = determiner_lecture(fichiers, nb_dossiers) ;
 
-    std ::cout << "fichiers "  << fichiers << "\n" ;
-    std ::cout << "lignes "  << total_lignes << "\n" ;
-    std ::cout << "regles "  << lignes_regles << "\n" ;
-    std ::cout << "glue "  << lignes_glue << "\n" ;
-    std ::cout << "rapport "  << rapport << "\n" ;
-    std ::cout << "dossiers "  << nb_dossiers << "\n" ;
+    std ::cout << "FICHIERS "  << fichiers << "\n" ;
+    std ::cout << "LIGNES "  << total_lignes << "\n" ;
+    std ::cout << "REGLES "  << lignes_regles << "\n" ;
+    std ::cout << "GLUE "  << lignes_glue << "\n" ;
+    std ::cout << "RAPPORT "  << rapport << "\n" ;
+    std ::cout << "DOSSIERS "  << nb_dossiers << "\n" ;
     std ::cout << "LECTURE " << lecture << "\n";
     return 0;
 }
