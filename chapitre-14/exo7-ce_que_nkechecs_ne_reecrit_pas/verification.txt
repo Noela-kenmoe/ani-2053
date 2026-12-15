@@ -1,0 +1,16 @@
+Commit : 6fb634fc
+Les modules composés :
+NKContainers, NKLogger, NKCore, NKCanvas, NKGui, NKAudio, NKEvent, NKWindow
+
+La commande :
+git grep -n "#include" Applications/NkEchecs/src
+Ce que j'ai comparé :
+- NkEchecsGeometrie ::CentreCase(int32 r, int32 c) dans Applications/NkEchecs/src/Echecs/NkEchecsEcran.h :132 (calcule le centre d’une case de plateau en NkVec2f avec decalage +0.5f * cellule) par rapport a la geometrie fournie par NKCanvas/NKGui.
+- NkEchecsGeometrie ::CaseRect(int32 r, int32 c) dans Applications/NkEchecs/src/Echecs/NkEchecsEcran.h :136 (construit un NkRect {x, y, cellule, cellule} pour la case (r, c)).
+- NkDansRect(const NkRect &r, const NkVec2f &p) dans Applications/NkEchecs/src/Echecs/NkEchecsEcran.h :143 (test de point dans rectangle declare dans NkEchecsEcran.h) par rapport aux utilitaires de rectangle/hitbox des modules inclus.
+
+Ce que NkEchecs réécrit :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.h :143 (déclaration de NkDansRect, également dupliquée dans d’autres écrans/applications comme Applications/NkDames/src/Dames/NkDamesEcran.cpp :91) <-> Engine/Unkeny/src/Unkeny/Ui/NkUnkenyGeometrie.h :46 (même signature et mêmes bornes p.x >= r.x && p.y >= r.y && p.x < r.x + r.w && p.y < r.y + r.h).
+
+Mon verdict 
+TIENT_AVEC_RESERVE La promesse d’en-tête de NkEchecsJeu.h sur la délégation de la fenêtre, de la boucle et du cycle de vie à NkCanvasGuiApp est respectée, mais le test de point dans rectangle NkDansRect reproduit un helper géométrique déjà présent ailleurs dans le dépôt.
