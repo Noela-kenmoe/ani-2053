@@ -1,0 +1,25 @@
+Commit :  6fb634fc
+Minutes : 18min 56 secondes
+Le fichier de projet : 
+GemCrush.jenga configure la cible avec Jenga, ses dependances nkentseudepend, les sources dans src/ et les options de filtrage/edition de liens.
+
+Le main.cpp :
+src/main.cpp gere la lecture des evenements pointeur (souris et tactile) et convertit les positions et phases vers les types du jeu (ReadPointer) puis lance l'application.
+
+Les en-tetes :
+NkGem.h, NkGemBoard.h, NkGemLevels.h et NkMatchFinder.h portent les règles et états du jeu sans dessin ni événement, tandis que le dossier Ui/ (NkGemArt, NkGemAudio, NkGemHud, NkGemScreens, NkGemTheme) isole l’affichage, le son et le thème.
+
+Les tests :
+Aucun dossier ou exécutable de test dédié n’est présent dans Applications/Gemcrush ; la vérification repose sur la génération déterministe des niveaux (NkMakeLevel) et les bornes documentées dans les en-têtes.
+
+Le rapport règles/glue : 2469/1009
+
+Ce que je sais :
+- Le jeu sépare nettement les règles pures (NkGem, NkGemBoard, NkGemLevels, NkMatchFinder : 2469 lignes) de la glue (main.cpp et le dossier Ui : 1099 lignes).
+- Les niveaux sont générés de façon déterministe par NkMakeLevel, et les étoiles mesurent l’efficacité via un prédicat unique (NkStarIsLit) partagé entre affichage et verdict.
+
+Ce que j'ignore encore :
+- L’implémentation interne de NkGemBoard, NkMatchFinder et des écrans Ui/NkGemScreens dans les fichiers .cpp non ouverts.
+- Le comportement réel du jeu à l’exécution (boucle principale, transitions d’écran, gestion des entrées et cas limites non couverts par des tests automatisés).
+
+
