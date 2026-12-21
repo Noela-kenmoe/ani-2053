@@ -1,0 +1,16 @@
+Commit : 6fb634fc
+
+La commande : git grep -n "boardDirty = true" Applications/NkRef 
+
+Les sites : 19
+
+Avec Avant : 627, 669, 706, 739, 1244, 1247, 1272, 1333, 1397, 1581, 1649, 1651, 1653
+
+Sans Avant : 1173
+
+Avec un numero de geste : aucun
+
+Ce que l'instantane ne couvre pas :
+La copie de items et active ne couvre pas board.strokes (traits de crayon) ni les textures hors modele, de plus, les appels places après coup (ex: 627, 669, 706, 739, 1272, 1333, 1397) doivent etre deplaces avnt la modification.
+
+Mon verdict : LISTE_DIFFERENTES la sauvegarde disque, l'annulation par instantaneet le placement d'Avant avant mutation ne coincident pas sur tous les sites.
