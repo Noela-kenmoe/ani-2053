@@ -1,0 +1,7 @@
+Commit : 6fb634fc
+
+Ce que les tests prouvent :
+L'historique pur NkRefHistorique respecte les regles d'instantanes sur NkRefBoard (items et active) : pas d'annulation au depart, fusion d'un glisser de cent pas en un seul geste via Avant/FinDuGeste, retour exact a la position de depart, deux gestes en deux annulations, effacement du futur sur nouvelle action, pile bornee oubliant le plus vieux et exactitude de Annuler puis Refaire.
+
+Ce qu'ils ne prouvent pas :
+Ils ne prouvent pas que l'application complete appelle l'historique sur chaque interaction, ni que les textures, fenetres ou fichiers survivent. En particulier, la planche porte aussi des traits de crayon que ces instantanes ne copient pas.
