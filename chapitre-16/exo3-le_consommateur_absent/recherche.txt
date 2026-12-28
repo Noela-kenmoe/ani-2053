@@ -1,0 +1,22 @@
+Commit : 6fb634fc
+La commande des inclusions : 
+- git grep -n 'NkGraphDocument\.h' -- ':Kernel/Runtime/NkGraph'
+
+Hors du dossier : 7
+Dont du code : 4
+Ceux qui l'emploient : 1
+-Applications/NKEditTestHarness/src/main.cpp:39 : code | banc | emploie_plan=oui | prend=NkGraphDocument, NkEvalPlan, BuildPlan
+- Engine/Noge/ROADMAP.md:1761 : documentation | bibliotheque | emploie_plan=non | prend=reference textuelle
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:3 : commentaire | bibliotheque | emploie_plan=non | prend=en-tete @file
+- Kernel/Runtime/NKGraph/tests/mesure_directive_inconnue.cpp:3 : code | banc | emploie_plan=non | prend=inclusion d'en-tete
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:6 : code | banc | emploie_plan=oui | prend=NkGraphDocument, NkEvalPlan, BuildPlan
+- Kernel/Runtime/NKGraph/tests/mesure_malformee.cpp:3 : code | banc | emploie_plan=non | prend=inclusion d'en-tete
+- Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.h:183 : commentaire | bibliotheque | emploie_plan=non | prend=reference en-tete
+
+La commande de la définition : 
+git grep -n 'BuildPlan'
+
+La definition : Kernel/Runtime/NkGraph/src/NkGraph/NkGraphDocument.inl:380
+
+Appels hors des bancs : 0
+Mon verdict : SANS_CONSOMMATEUR aucune biblioth_que ni application réelle n'appelle BuildPlan: les seuls appels se trouve dns des bancs d'essai (Applications/NkEditTestHarness/src/main.cpp et Kernel/Runtime/NkGraph/test/mesure_groupes.cpp).
