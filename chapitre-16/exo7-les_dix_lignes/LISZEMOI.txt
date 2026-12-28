@@ -1,0 +1,11 @@
+NkGraphe — atelier visuel pour relier des actions à l’écran
+1. Double-cliquez sur la zone de travail pour poser une boîte d’action.
+2. Glissez depuis le bord droit d’une boîte vers le bord gauche d’une autre pour tracer un lien.
+3. Cliquez sur une boîte pour régler ses valeurs sur le côté.
+4. Glissez le centre d’une boîte pour la déplacer sans casser ses liens.
+5. Appuyez sur Suppr pour retirer la boîte choisie et ses liens.
+6. Glissez sur le fond pour faire défiler la feuille, ou tournez la molette pour zoomer.
+7. Cliquez sur Jouer en haut pour lancer la suite de boîtes.
+8. Cliquez sur Fichier puis Ouvrir pour reprendre un exemple de la boîte à outils.
+9. Cliquez sur Fichier puis Enregistrer pour garder votre travail sur l’ordinateur.
+10. Ouvrez le dossier exemples pour un premier modèle, MANQUES.txt pour ce qui manque encore, et CONTACT.txt pour nous joindre.

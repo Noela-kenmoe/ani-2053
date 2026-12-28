@@ -1,0 +1,8 @@
+Le lecteur : graphiste 2D, ne programme pas.
+Lignes comprises : 7/10
+Lignes relues : 2,3, 6, 8
+Mes recritures :
+2. Glissez un fil depuis le rond droit d’une boîte jusqu’au rond gauche d’une autre.
+5. Cliquez sur une boîte, puis appuyez sur Suppr pour l’effacer.
+8. Cliquez sur Fichier puis Ouvrir pour charger un fichier du dossier exemples.
+Ce que je change dans l’outil : rendre les bords de connexion plus larges avec un rond visible, afficher un rappel du raccourci Suppr au survol, et ouvrir directement le dossier exemples au premier clic sur Ouvrir.
