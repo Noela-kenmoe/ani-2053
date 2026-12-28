@@ -1,4 +1,4 @@
-Le lecteur : graphiste 2D, ne programme pas.
+Le lecteur : Etudiant, ne programme pas.
 Lignes comprises : 7/10
 Lignes relues : 2,3, 6, 8
 Mes recritures :
